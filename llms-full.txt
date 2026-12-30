@@ -1,4 +1,4 @@
-# PoshWash ODI — Complete Business Reference
+# PoshWash ODI: Complete Business Reference
 
 > PoshWash ODI is a professional hand car wash and valeting service located in Sandyford Industrial Estate, Dublin 18, D18 TX38, Ireland. Operating strictly on a walk-in basis (no bookings taken) seven days a week, PoshWash ODI washes every vehicle by hand and serves private drivers and business account customers across Sandyford and South Dublin.
 
@@ -39,7 +39,7 @@
 
 ## Services & Full Pricing (EUR)
 
-All services are carried out strictly by hand — never through an automated brush machine.
+Every vehicle is washed by hand, never through an automatic brush machine.
 
 ### 1. Standard Wash
 - **Cars:** €20
@@ -116,7 +116,7 @@ All services are carried out strictly by hand — never through an automated bru
 
 ## Location & Areas Served
 
-PoshWash ODI is located in **Sandyford Industrial Estate, Dublin 18, D18 TX38**, near the Sandyford Luas Green Line stop — making it practical for local residents as well as people working in the Sandyford business area who drop off their vehicle during the day.
+PoshWash ODI is located in **Sandyford Industrial Estate, Dublin 18, D18 TX38**, near the Sandyford Luas Green Line stop. It is handy for both local residents and people working in the Sandyford area who want to drop off their car during the workday.
 
 Areas commonly served across South Dublin include:
 - Sandyford & Sandyford Industrial Estate (Dublin 18)
@@ -152,10 +152,10 @@ For standard cars, prices start at €20 for a Standard Wash, €30 for a Gold W
 No. PoshWash ODI is strictly walk-in only and no bookings are taken. Simply drive in during opening hours.
 
 **Do you wash cars by hand or use an automatic machine?**
-All vehicles are washed strictly by hand — never through an automated brush machine — to protect your paintwork and deliver a thorough finish.
+We wash every vehicle by hand, never through an automatic brush machine. It keeps your paintwork safe and gets a much better clean.
 
 **What is the difference between a wash, a mini valet, and a full valet?**
-A Standard or Gold Wash focuses on the exterior (with interior windows included in the Gold Wash). Mini Valets add interior vacuuming, dashboard treatment, and — in the Gold Mini Valet — bumper shine and interior polishing. Gold Valet adds a full hand polish inside and out, while the Full Works Valet provides the complete clean including upholstery washing and hand polish.
+A Standard or Gold Wash covers the outside of the car (Gold Wash also includes inside windows). Mini Valets add interior vacuuming and dash treatment, with bumper shine and interior polishing included in the Gold Mini Valet. Gold Valet includes a hand polish inside and out, while Full Works Valet is the full deep clean with upholstery washing and hand polish.
 
 **Do you wash 4x4s, SUVs, and MPVs?**
 Yes. Every wash and valeting package is available for standard cars as well as 4x4s, SUVs, and MPVs, starting from €25 for a Standard Wash up to €140 for a Full Works Valet.

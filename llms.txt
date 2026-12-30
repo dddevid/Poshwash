@@ -1,6 +1,6 @@
 # PoshWash ODI
 
-> PoshWash ODI is a hand car wash and valeting business in Sandyford Industrial Estate, Dublin 18 (D18 TX38), Ireland. Strictly walk-in only (no bookings taken) and open 7 days a week, PoshWash ODI washes every vehicle by hand — offering six service tiers for standard cars (€20–€120) and 4x4s/MPVs (€25–€140), with account customers welcome.
+> PoshWash ODI is a hand car wash and valeting business in Sandyford Industrial Estate, Dublin 18 (D18 TX38), Ireland. Open 7 days a week on a walk-in only basis (no bookings taken), every vehicle is washed by hand. Prices run from €20 to €120 for standard cars and €25 to €140 for 4x4s and MPVs, and account customers are welcome.
 
 ## Key Facts
 
@@ -9,7 +9,7 @@
 - **Address:** Sandyford Industrial Estate, Dublin 18, D18 TX38, Ireland
 - **Coordinates:** 53.2754605, -6.2132627
 - **Opening Hours:** Monday–Saturday 9:00 AM–6:00 PM; Sunday 10:00 AM–5:00 PM
-- **Service Model:** Strictly walk-in only — no appointments or bookings taken
+- **Service Model:** Walk-in only, no appointments or bookings taken
 - **Phone / WhatsApp:** +353 85 277 3891
 - **Email:** kristiansokoli84@gmail.com
 - **Areas Served:** Sandyford, Sandyford Industrial Estate, Dublin 18, Stillorgan, Dundrum, Leopardstown, Foxrock, Stepaside, Carrickmines, South Dublin

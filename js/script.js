@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function() {
         galleryImages.forEach((image, index) => {
             const galleryItem = document.createElement('div');
             galleryItem.className = 'gallery-item';
-            const altText = `Hand car wash and valeting result at PoshWash ODI Sandyford, Dublin — vehicle ${index + 1}`;
+            const altText = `Hand car wash and valeting result at PoshWash ODI Sandyford, Dublin (vehicle ${index + 1})`;
             const thumbWebp = image.replace(/\.jpg$/i, '.webp');
             galleryItem.innerHTML = `<picture><source srcset="images/gallery/thumbs/${thumbWebp}" type="image/webp"><img src="images/gallery/${image}" alt="${altText}" loading="lazy" decoding="async" width="400" height="300"></picture>`;
 
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function updateLightboxImage() {
         lightboxImg.src = `images/gallery/${galleryImages[currentImageIndex]}`;
-        lightboxImg.alt = `Hand car wash and valeting result at PoshWash ODI Sandyford, Dublin — vehicle ${currentImageIndex + 1}`;
+        lightboxImg.alt = `Hand car wash and valeting result at PoshWash ODI Sandyford, Dublin (vehicle ${currentImageIndex + 1})`;
         lightboxCounter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
     }
 

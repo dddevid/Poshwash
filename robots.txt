@@ -1,4 +1,4 @@
-# PoshWash ODI — robots.txt
+# PoshWash ODI robots.txt
 # Allow all search engines, social link previews, and AI search & training crawlers
 # Do not block CSS, JS, or images so pages render properly for all crawlers
 
