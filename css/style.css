@@ -1051,21 +1051,6 @@ footer {
     color: var(--secondary-color);
 }
 
-.made-by {
-    font-size: 0.9rem;
-    opacity: 1;
-}
-
-.made-by a {
-    color: var(--secondary-color);
-    font-weight: 500;
-    text-decoration: underline;
-}
-
-.made-by a:hover {
-    opacity: 0.85;
-}
-
 /* Responsive Styles */
 @media (max-width: 992px) {
     .section-heading {
@@ -2128,21 +2113,6 @@ footer {
 
 .footer-bottom a:hover {
     color: var(--secondary-color);
-}
-
-.made-by {
-    font-size: 0.9rem;
-    opacity: 1;
-}
-
-.made-by a {
-    color: var(--secondary-color);
-    font-weight: 500;
-    text-decoration: underline;
-}
-
-.made-by a:hover {
-    opacity: 0.85;
 }
 
 /* Responsive Styles */
