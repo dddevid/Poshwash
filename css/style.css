@@ -1,14 +1,15 @@
 /* Base Styles */
 :root {
-    --primary-color: #00bd4f;
-    --secondary-color: #ffc01b;
-    --text-color: #f2f3f3;
-    --accent-color-1: #01be4a;
-    --accent-color-2: #9ede49;
-    --dark-green: #009a3e;
+    --primary-color: #00662a;
+    --secondary-color: #ffd02b;
+    --text-color: #ffffff;
+    --accent-color-1: #007a33;
+    --accent-color-2: #76b82a;
+    --dark-green: #004d20;
+    --dark-text: #003315;
     --light-green: #b3f0c7;
-    --glass-bg: rgba(255, 255, 255, 0.1);
-    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-bg: rgba(0, 40, 15, 0.22);
+    --glass-border: rgba(255, 255, 255, 0.22);
     --shadow-color: rgba(0, 0, 0, 0.2);
     --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--accent-color-2));
     --gradient-secondary: linear-gradient(135deg, var(--accent-color-1), var(--accent-color-2));
@@ -228,7 +229,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .btn-primary {
     background: var(--secondary-color);
-    color: var(--primary-color);
+    color: var(--dark-text);
 }
 
 .btn-primary:hover {
@@ -247,7 +248,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .glass-card {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(0, 40, 15, 0.25);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-radius: 15px;
@@ -266,7 +267,7 @@ h1, h2, h3, h4, h5, h6 {
 .language-switcher {
     display: flex;
     gap: 10px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(0, 40, 15, 0.35);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-radius: 50px;
@@ -289,7 +290,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .lang-btn.active {
     background: var(--secondary-color);
-    color: var(--primary-color);
+    color: var(--dark-text);
 }
 
 /* Header */
@@ -900,9 +901,9 @@ nav ul li a.active::after {
 
 .gdpr-notice {
     display: block;
-    font-size: 0.8rem;
-    color: var (--text-color);
-    opacity: 0.8;
+    font-size: 0.85rem;
+    color: var(--text-color);
+    opacity: 1;
     margin-bottom: 1rem;
 }
 
@@ -1043,7 +1044,7 @@ footer {
 
 .made-by {
     font-size: 0.9rem;
-    opacity: 0.8;
+    opacity: 1;
 }
 
 .made-by a {
@@ -2113,7 +2114,7 @@ footer {
 
 .made-by {
     font-size: 0.9rem;
-    opacity: 0.8;
+    opacity: 1;
 }
 
 .made-by a {
@@ -2827,7 +2828,7 @@ footer {
 
 .testimonial-rating {
     background-color: var(--secondary-color);
-    color: var(--primary-color);
+    color: var(--dark-text);
     padding: 3px 10px;
     border-radius: 50px;
     font-weight: bold;

@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function() {
     lightbox.className = 'lightbox';
     lightbox.innerHTML = `
         <div class="lightbox-content">
-            <img src="" alt="Enlarged hand car wash and valeting photo from PoshWash ODI Sandyford" class="lightbox-img">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Enlarged hand car wash and valeting photo from PoshWash ODI Sandyford" class="lightbox-img" width="800" height="600">
             <button type="button" class="lightbox-close" aria-label="Close gallery">&times;</button>
             <div class="lightbox-nav">
                 <button type="button" class="lightbox-prev" aria-label="Previous photo">&lt;</button>
@@ -112,7 +112,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const galleryItem = document.createElement('div');
             galleryItem.className = 'gallery-item';
             const altText = `Hand car wash and valeting result at PoshWash ODI Sandyford, Dublin — vehicle ${index + 1}`;
-            galleryItem.innerHTML = `<img src="images/gallery/${image}" alt="${altText}" loading="lazy" decoding="async" width="400" height="300">`;
+            const thumbWebp = image.replace(/\.jpg$/i, '.webp');
+            galleryItem.innerHTML = `<picture><source srcset="images/gallery/thumbs/${thumbWebp}" type="image/webp"><img src="images/gallery/${image}" alt="${altText}" loading="lazy" decoding="async" width="400" height="300"></picture>`;
 
             galleryItem.addEventListener('click', () => {
                 currentImageIndex = index;
@@ -308,20 +309,60 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Initialize Leaflet map at exact Sandyford Industrial Estate D18 TX38 coordinates
-    if (typeof L !== 'undefined' && document.getElementById('mapid')) {
-        const lat = 53.2754605;
-        const lng = -6.2132627;
-        const map = L.map('mapid', {
-            attributionControl: false
-        }).setView([lat, lng], 16);
+    // Lazy-load Leaflet CSS/JS only when #location approaches the viewport
+    const mapContainer = document.getElementById('mapid');
+    if (mapContainer) {
+        let mapLoaded = false;
 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: ''
-        }).addTo(map);
+        function initLeafletMap() {
+            if (typeof L === 'undefined') return;
+            const lat = 53.2754605;
+            const lng = -6.2132627;
+            const map = L.map('mapid', {
+                attributionControl: false
+            }).setView([lat, lng], 16);
 
-        const marker = L.marker([lat, lng]).addTo(map);
-        marker.bindPopup('<b>PoshWash ODI</b><br>Sandyford Industrial Estate, Dublin 18, D18 TX38').openPopup();
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: ''
+            }).addTo(map);
+
+            const marker = L.marker([lat, lng]).addTo(map);
+            marker.bindPopup('<b>PoshWash ODI</b><br>Sandyford Industrial Estate, Dublin 18, D18 TX38').openPopup();
+        }
+
+        function loadLeafletResources() {
+            if (mapLoaded) return;
+            mapLoaded = true;
+
+            const leafletCss = document.createElement('link');
+            leafletCss.rel = 'stylesheet';
+            leafletCss.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+            leafletCss.crossOrigin = '';
+            document.head.appendChild(leafletCss);
+
+            const mapStylesCss = document.createElement('link');
+            mapStylesCss.rel = 'stylesheet';
+            mapStylesCss.href = 'css/map-styles.min.css';
+            document.head.appendChild(mapStylesCss);
+
+            const leafletJs = document.createElement('script');
+            leafletJs.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+            leafletJs.crossOrigin = '';
+            leafletJs.onload = initLeafletMap;
+            document.body.appendChild(leafletJs);
+        }
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                if (entries.some(entry => entry.isIntersecting)) {
+                    observer.disconnect();
+                    loadLeafletResources();
+                }
+            }, { rootMargin: '400px 0px' });
+            observer.observe(mapContainer);
+        } else {
+            loadLeafletResources();
+        }
     }
 });
