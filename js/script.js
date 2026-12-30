@@ -309,10 +309,33 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Lazy-load Leaflet CSS/JS only when #location approaches the viewport
+    // Lazy-load Leaflet CSS + JS reliably when #location approaches the viewport
     const mapContainer = document.getElementById('mapid');
     if (mapContainer) {
         let mapLoaded = false;
+
+        function loadStylesheet(href) {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = href;
+                link.crossOrigin = '';
+                link.onload = resolve;
+                link.onerror = resolve;
+                document.head.appendChild(link);
+            });
+        }
+
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.crossOrigin = '';
+                script.onload = resolve;
+                script.onerror = reject;
+                document.body.appendChild(script);
+            });
+        }
 
         function initLeafletMap() {
             if (typeof L === 'undefined') return;
@@ -329,40 +352,42 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const marker = L.marker([lat, lng]).addTo(map);
             marker.bindPopup('<b>PoshWash ODI</b><br>Sandyford Industrial Estate, Dublin 18, D18 TX38').openPopup();
+
+            setTimeout(() => map.invalidateSize(), 250);
         }
 
         function loadLeafletResources() {
             if (mapLoaded) return;
             mapLoaded = true;
 
-            const leafletCss = document.createElement('link');
-            leafletCss.rel = 'stylesheet';
-            leafletCss.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-            leafletCss.crossOrigin = '';
-            document.head.appendChild(leafletCss);
-
-            const mapStylesCss = document.createElement('link');
-            mapStylesCss.rel = 'stylesheet';
-            mapStylesCss.href = 'css/map-styles.min.css';
-            document.head.appendChild(mapStylesCss);
-
-            const leafletJs = document.createElement('script');
-            leafletJs.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-            leafletJs.crossOrigin = '';
-            leafletJs.onload = initLeafletMap;
-            document.body.appendChild(leafletJs);
+            Promise.all([
+                loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'),
+                loadStylesheet('css/map-styles.min.css'),
+                loadScript('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js')
+                    .catch(() => loadScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'))
+            ]).then(() => {
+                initLeafletMap();
+            }).catch(() => {
+                // Keep Google Maps button accessible if map CDN is unreachable
+            });
         }
 
-        if ('IntersectionObserver' in window) {
+        if (window.location.hash === '#location') {
+            loadLeafletResources();
+        } else if ('IntersectionObserver' in window) {
             const observer = new IntersectionObserver((entries) => {
                 if (entries.some(entry => entry.isIntersecting)) {
                     observer.disconnect();
                     loadLeafletResources();
                 }
-            }, { rootMargin: '400px 0px' });
+            }, { rootMargin: '600px 0px' });
             observer.observe(mapContainer);
         } else {
             loadLeafletResources();
         }
+
+        document.querySelectorAll('a[href="#location"]').forEach(link => {
+            link.addEventListener('click', loadLeafletResources);
+        });
     }
 });
