@@ -1,40 +1,49 @@
-# Allow Google bots to crawl the site
+# PoshWash ODI — robots.txt
+# Allow all search engines, social link previews, and AI search & training crawlers
+# Do not block CSS, JS, or images so pages render properly for all crawlers
+
+User-agent: *
+Allow: /
+
+# Major Search Engines
 User-agent: Googlebot
 Allow: /
 
-User-agent: Googlebot-News
+User-agent: Bingbot
 Allow: /
 
-User-agent: Googlebot-Mobile
+User-agent: Applebot
 Allow: /
 
-# General rules for other bots
-User-agent: *
-Disallow: /images/
-Disallow: /css/
-Disallow: /js/
+# AI Search, Retrieval & Training Crawlers
+User-agent: OAI-SearchBot
+Allow: /
 
-# Only allow specific pages to be indexed
-Allow: /index.html
-Allow: /privacy-policy.html
+User-agent: ChatGPT-User
+Allow: /
 
-User-agent: AhrefsBot
-Disallow: /
+User-agent: GPTBot
+Allow: /
 
-User-agent: MJ12bot
-Disallow: /
+User-agent: PerplexityBot
+Allow: /
 
-User-agent: SemrushBot
-Disallow: /
+User-agent: Perplexity-User
+Allow: /
 
-User-agent: ScraperBot
-Disallow: /
+User-agent: Claude-SearchBot
+Allow: /
 
-User-agent: YandexBot
-Disallow: /
+User-agent: Claude-User
+Allow: /
 
-User-agent: Baiduspider
-Disallow: /
+User-agent: ClaudeBot
+Allow: /
 
-# Sitemap location
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://poshwashodi.com/sitemap.xml

@@ -352,6 +352,9 @@ nav ul li a.active::after {
     z-index: 101;
     position: relative;
     margin-left: 15px;
+    background: transparent;
+    border: none;
+    padding: 0;
 }
 
 .mobile-menu-btn span {
@@ -743,7 +746,7 @@ nav ul li a.active::after {
     position: fixed;
 }
 
-lightbox-prev {
+.lightbox-prev {
     left: 20px;
 }
 
@@ -2890,6 +2893,89 @@ footer {
     
     .testimonial-rating {
         align-self: flex-start;
+    }
+}
+
+/* FAQ Section */
+.faq {
+    padding: 100px 0;
+    background: linear-gradient(180deg, var(--dark-green) 0%, var(--primary-color) 100%);
+}
+
+.faq-list {
+    max-width: 880px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.faq-item {
+    padding: 0;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.faq-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 192, 27, 0.5);
+}
+
+.faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 20px 54px 20px 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 1.08rem;
+    color: var(--secondary-color);
+    position: relative;
+    line-height: 1.4;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: '+';
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    transition: transform 0.25s ease;
+}
+
+.faq-item[open] summary::after {
+    content: '−';
+}
+
+.faq-item p {
+    padding: 0 24px 22px 24px;
+    margin: 0;
+    color: var(--text-color);
+    line-height: 1.7;
+    font-size: 0.98rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 16px;
+}
+
+@media (max-width: 768px) {
+    .faq {
+        padding: 70px 0;
+    }
+
+    .faq-item summary {
+        padding: 18px 46px 18px 18px;
+        font-size: 1rem;
+    }
+
+    .faq-item p {
+        padding: 14px 18px 18px 18px;
+        font-size: 0.94rem;
     }
 }
 

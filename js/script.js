@@ -1,85 +1,74 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // Function to convert text between asterisks to bold
-    function convertAsterisksToBold() {
-        // Get all elements that might contain text
-        const textElements = document.querySelectorAll('p, h1, h2, h3, h4, h5, h6, span, div.testimonial-text');
-        
-        textElements.forEach(element => {
-            // Skip elements that shouldn't be processed
-            if (element.classList.contains('info-tooltip') || element.tagName === 'SCRIPT') return;
-            
-            // Get the HTML content
-            let html = element.innerHTML;
-            
-            // Replace text between asterisks with bold text, but only if there are matching pairs
-            html = html.replace(/\*(.*?)\*/g, '<strong>$1</strong>');
-            
-            // Update the HTML content
-            element.innerHTML = html;
-        });
+    // Helper to safely render *bold* markers in localized text
+    function formatLocalizedText(text, isPricingText) {
+        if (!text) return '';
+        if (isPricingText) {
+            return text.replace(/\*(PLUS|MÓIDE)\*/g, '<span class="highlight">$1</span>')
+                       .replace(/\*(.*?)\*/g, '<strong>$1</strong>');
+        }
+        return text.replace(/\*(.*?)\*/g, '<strong>$1</strong>');
     }
-    
-    // Call the function to convert asterisks to bold
-    convertAsterisksToBold();
-    
+
     // Mobile menu functionality
     const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
     const header = document.querySelector('header');
-    let mobileNav = document.createElement('div');
+    const mobileNav = document.createElement('div');
     mobileNav.className = 'mobile-nav';
     mobileNav.innerHTML = `
-        <div class="close-menu"></div>
+        <div class="close-menu" role="button" tabindex="0" aria-label="Close menu"></div>
         <ul>
             ${document.querySelector('nav ul').innerHTML}
         </ul>
     `;
     document.body.appendChild(mobileNav);
 
-    // Toggle mobile menu and button state
+    function closeMobileMenu() {
+        mobileNav.classList.remove('active');
+        mobileMenuBtn.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
     mobileMenuBtn.addEventListener('click', function() {
         mobileNav.classList.add('active');
         mobileMenuBtn.classList.add('active');
-        document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+        document.body.style.overflow = 'hidden';
     });
 
-    document.querySelector('.close-menu').addEventListener('click', function() {
-        mobileNav.classList.remove('active');
-        mobileMenuBtn.classList.remove('active');
-        document.body.style.overflow = ''; // Re-enable scrolling
+    const closeMenuBtn = mobileNav.querySelector('.close-menu');
+    closeMenuBtn.addEventListener('click', closeMobileMenu);
+    closeMenuBtn.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            closeMobileMenu();
+        }
     });
 
-    // Close mobile menu when clicking on a link
-    document.querySelectorAll('.mobile-nav a').forEach(link => {
-        link.addEventListener('click', function() {
-            mobileNav.classList.remove('active');
-            mobileMenuBtn.classList.remove('active');
-            document.body.style.overflow = ''; // Re-enable scrolling
-        });
+    mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
     });
 
-    // Info tooltip positioning functionality
+    // Info tooltip positioning functionality (mouse + keyboard accessible)
     const infoIcons = document.querySelectorAll('.info-icon');
-    
+
     infoIcons.forEach(icon => {
         const tooltip = icon.querySelector('.info-tooltip');
-        
-        icon.addEventListener('mouseenter', function(e) {
-            // Get the position of the info icon
+        if (!tooltip) return;
+
+        function showTooltip() {
             const iconRect = icon.getBoundingClientRect();
-            
-            // Position the tooltip above the icon
             tooltip.style.top = (window.scrollY + iconRect.top - tooltip.offsetHeight - 10) + 'px';
             tooltip.style.left = (window.scrollX + iconRect.left + (iconRect.width / 2)) + 'px';
-            
-            // Show the tooltip by adding a class
             tooltip.classList.add('visible');
-        });
-        
-        icon.addEventListener('mouseleave', function(e) {
-            // Hide the tooltip when mouse leaves
-            const tooltip = icon.querySelector('.info-tooltip');
+        }
+
+        function hideTooltip() {
             tooltip.classList.remove('visible');
-        });
+        }
+
+        icon.addEventListener('mouseenter', showTooltip);
+        icon.addEventListener('mouseleave', hideTooltip);
+        icon.addEventListener('focus', showTooltip);
+        icon.addEventListener('blur', hideTooltip);
     });
 
     // Gallery and Lightbox functionality
@@ -94,184 +83,177 @@ document.addEventListener('DOMContentLoaded', function() {
         'IMG-20250326-WA0019.jpg', 'IMG-20250326-WA0020.jpg', 'IMG-20250326-WA0021.jpg',
         'IMG-20250326-WA0022.jpg', 'IMG-20250326-WA0023.jpg', 'IMG-20250326-WA0024.jpg'
     ];
-    
-    // Create lightbox elements
+
     const lightbox = document.createElement('div');
     lightbox.className = 'lightbox';
     lightbox.innerHTML = `
         <div class="lightbox-content">
-            <img src="" alt="Enlarged gallery image" class="lightbox-img">
-            <button class="lightbox-close">&times;</button>
+            <img src="" alt="Enlarged hand car wash and valeting photo from PoshWash ODI Sandyford" class="lightbox-img">
+            <button type="button" class="lightbox-close" aria-label="Close gallery">&times;</button>
             <div class="lightbox-nav">
-                <button class="lightbox-prev">&lt;</button>
-                <button class="lightbox-next">&gt;</button>
+                <button type="button" class="lightbox-prev" aria-label="Previous photo">&lt;</button>
+                <button type="button" class="lightbox-next" aria-label="Next photo">&gt;</button>
             </div>
             <div class="lightbox-counter">1 / ${galleryImages.length}</div>
         </div>
     `;
     document.body.appendChild(lightbox);
-    
+
     const lightboxImg = lightbox.querySelector('.lightbox-img');
     const lightboxClose = lightbox.querySelector('.lightbox-close');
     const lightboxPrev = lightbox.querySelector('.lightbox-prev');
     const lightboxNext = lightbox.querySelector('.lightbox-next');
     const lightboxCounter = lightbox.querySelector('.lightbox-counter');
-    
+
     let currentImageIndex = 0;
-    
-    // Populate gallery with images
+
     if (galleryGrid) {
         galleryImages.forEach((image, index) => {
             const galleryItem = document.createElement('div');
             galleryItem.className = 'gallery-item';
-            galleryItem.innerHTML = `<img src="images/gallery/${image}" alt="Gallery image ${index + 1}">`;
-            
+            const altText = `Hand car wash and valeting result at PoshWash ODI Sandyford, Dublin — vehicle ${index + 1}`;
+            galleryItem.innerHTML = `<img src="images/gallery/${image}" alt="${altText}" loading="lazy" decoding="async" width="400" height="300">`;
+
             galleryItem.addEventListener('click', () => {
                 currentImageIndex = index;
                 updateLightboxImage();
                 lightbox.classList.add('active');
-                document.body.style.overflow = 'hidden'; // Prevent scrolling when lightbox is open
+                document.body.style.overflow = 'hidden';
             });
-            
+
             galleryGrid.appendChild(galleryItem);
         });
     }
-    
-    // Lightbox functionality
+
     function updateLightboxImage() {
         lightboxImg.src = `images/gallery/${galleryImages[currentImageIndex]}`;
+        lightboxImg.alt = `Hand car wash and valeting result at PoshWash ODI Sandyford, Dublin — vehicle ${currentImageIndex + 1}`;
         lightboxCounter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
     }
-    
+
     lightboxClose.addEventListener('click', () => {
         lightbox.classList.remove('active');
-        document.body.style.overflow = ''; // Re-enable scrolling
+        document.body.style.overflow = '';
     });
-    
+
     lightboxPrev.addEventListener('click', () => {
         currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
         updateLightboxImage();
     });
-    
+
     lightboxNext.addEventListener('click', () => {
         currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
         updateLightboxImage();
     });
-    
-    // Enhanced touch swipe functionality for mobile devices
+
+    // Touch swipe functionality for lightbox and gallery
     let touchStartX = 0;
     let touchEndX = 0;
     let touchStartY = 0;
     let touchEndY = 0;
-    
+
     lightbox.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].screenX;
         touchStartY = e.changedTouches[0].screenY;
-    }, false);
-    
+    }, { passive: true });
+
     lightbox.addEventListener('touchend', (e) => {
         touchEndX = e.changedTouches[0].screenX;
         touchEndY = e.changedTouches[0].screenY;
-        handleSwipe();
-    }, false);
-    
-    function handleSwipe() {
-        // Calculate horizontal and vertical distance
         const horizontalDistance = touchEndX - touchStartX;
         const verticalDistance = touchEndY - touchStartY;
-        
-        // Only register as horizontal swipe if horizontal movement is greater than vertical
         if (Math.abs(horizontalDistance) > Math.abs(verticalDistance)) {
-            // Detect swipe direction (minimum 30px movement to count as a swipe - reduced for better responsiveness)
-            if (horizontalDistance < -30) {
-                // Swipe left - go to next image
-                lightboxNext.click();
-            }
-            if (horizontalDistance > 30) {
-                // Swipe right - go to previous image
-                lightboxPrev.click();
-            }
+            if (horizontalDistance < -30) lightboxNext.click();
+            if (horizontalDistance > 30) lightboxPrev.click();
         }
-    }
-    
-    // Add swipe functionality to gallery grid for mobile users
+    }, { passive: true });
+
     if (galleryGrid) {
         galleryGrid.addEventListener('touchstart', (e) => {
             touchStartX = e.changedTouches[0].screenX;
             touchStartY = e.changedTouches[0].screenY;
-        }, false);
-        
+        }, { passive: true });
+
         galleryGrid.addEventListener('touchend', (e) => {
             touchEndX = e.changedTouches[0].screenX;
             touchEndY = e.changedTouches[0].screenY;
-            handleGallerySwipe();
-        }, false);
+            const horizontalDistance = touchEndX - touchStartX;
+            const verticalDistance = touchEndY - touchStartY;
+            if (Math.abs(horizontalDistance) > Math.abs(verticalDistance) && Math.abs(horizontalDistance) > 50) {
+                galleryGrid.scrollBy({
+                    left: -horizontalDistance * 2,
+                    behavior: 'smooth'
+                });
+            }
+        }, { passive: true });
     }
-    
-    function handleGallerySwipe() {
-        // Calculate horizontal and vertical distance
-        const horizontalDistance = touchEndX - touchStartX;
-        const verticalDistance = touchEndY - touchStartY;
-        
-        // Only register as horizontal swipe if horizontal movement is greater than vertical
-        if (Math.abs(horizontalDistance) > Math.abs(verticalDistance) && Math.abs(horizontalDistance) > 50) {
-            // Scroll the gallery grid horizontally
-            galleryGrid.scrollBy({
-                left: -horizontalDistance * 2,
-                behavior: 'smooth'
-            });
-        }
-    }
-    
-    // Close lightbox with escape key
+
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && lightbox.classList.contains('active')) {
             lightbox.classList.remove('active');
-            document.body.style.overflow = ''; // Re-enable scrolling
+            document.body.style.overflow = '';
         } else if (e.key === 'ArrowLeft' && lightbox.classList.contains('active')) {
             lightboxPrev.click();
         } else if (e.key === 'ArrowRight' && lightbox.classList.contains('active')) {
             lightboxNext.click();
         }
     });
-    
-    // Set current year in footer
-    document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Language switcher functionality
+    // Set current year in footer
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+    }
+
+    // Language switcher functionality (queried after mobileNav is mounted so mobile links update too)
     const langBtns = document.querySelectorAll('.lang-btn');
     const elementsWithLang = document.querySelectorAll('[data-en][data-ga]');
 
+    function applyLanguage(lang) {
+        document.documentElement.lang = lang === 'ga' ? 'ga-IE' : 'en-IE';
+        langBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+
+        elementsWithLang.forEach(el => {
+            const raw = el.getAttribute(`data-${lang}`);
+            if (raw === null) return;
+            if (raw.includes('*')) {
+                const isPricing = Boolean(el.closest('.pricing-service'));
+                el.innerHTML = formatLocalizedText(raw, isPricing);
+            } else {
+                el.textContent = raw;
+            }
+        });
+
+        try {
+            localStorage.setItem('poshwash-language', lang);
+        } catch (err) {
+            // Ignore storage restrictions
+        }
+    }
+
     langBtns.forEach(btn => {
         btn.addEventListener('click', function() {
-            const lang = this.getAttribute('data-lang');
-            
-            // Update active button
-            langBtns.forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-            
-            // Update text content based on language
-            elementsWithLang.forEach(el => {
-                el.textContent = el.getAttribute(`data-${lang}`);
-            });
-
-            // Store language preference
-            localStorage.setItem('poshwash-language', lang);
+            applyLanguage(this.getAttribute('data-lang'));
         });
     });
 
-    // Load saved language preference
-    const savedLang = localStorage.getItem('poshwash-language');
-    if (savedLang) {
-        document.querySelector(`.lang-btn[data-lang="${savedLang}"]`).click();
+    try {
+        const savedLang = localStorage.getItem('poshwash-language');
+        if (savedLang && (savedLang === 'en' || savedLang === 'ga')) {
+            applyLanguage(savedLang);
+        }
+    } catch (err) {
+        // Ignore storage restrictions
     }
 
     // Smooth scrolling for navigation links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const href = this.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.querySelector(href);
             if (target) {
+                e.preventDefault();
                 window.scrollTo({
                     top: target.offsetTop - 80,
                     behavior: 'smooth'
@@ -280,7 +262,8 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Header scroll effect
+    // Header scroll effect and active navigation link
+    const sections = document.querySelectorAll('section[id]');
     window.addEventListener('scroll', function() {
         if (window.scrollY > 50) {
             header.style.background = 'rgba(0, 154, 62, 0.95)';
@@ -289,11 +272,7 @@ document.addEventListener('DOMContentLoaded', function() {
             header.style.background = 'rgba(1, 190, 74, 0.1)';
             header.style.boxShadow = 'none';
         }
-    });
 
-    // Active navigation link based on scroll position
-    const sections = document.querySelectorAll('section[id]');
-    window.addEventListener('scroll', function() {
         let current = '';
         sections.forEach(section => {
             const sectionTop = section.offsetTop - 100;
@@ -303,37 +282,25 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        document.querySelectorAll('nav ul li a').forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${current}`) {
-                link.classList.add('active');
-            }
+        document.querySelectorAll('nav ul li a, .mobile-nav ul li a').forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
         });
+    }, { passive: true });
 
-        // Also update mobile nav active links
-        document.querySelectorAll('.mobile-nav ul li a').forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${current}`) {
-                link.classList.add('active');
-            }
-        });
-    });
-
-    // Form submission
+    // Contact form mailto submission
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            
+
             const formData = new FormData(contactForm);
             const mailtoLink = `mailto:kristiansokoli84@gmail.com?subject=${encodeURIComponent(formData.get('subject'))}&body=${encodeURIComponent('Name: ' + formData.get('name') + '\n\n' + formData.get('message'))}`;
-            
+
             window.location.href = mailtoLink;
-            
-            // Show success message
+
             contactForm.innerHTML = `
                 <div class="success-message">
-                    <i class="fas fa-check-circle"></i>
+                    <i class="fas fa-check-circle" aria-hidden="true"></i>
                     <h3 data-en="Email Client Opened!" data-ga="Cliant Ríomhphoist Oscailte!">Email Client Opened!</h3>
                     <p data-en="Please send the email from your email client to complete the process." data-ga="Seol an ríomhphost ó do chliant ríomhphoist chun an próiseas a chríochnú.">Please send the email from your email client to complete the process.</p>
                 </div>
@@ -341,17 +308,20 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Initialize the map
-    var map = L.map('mapid', {
-        attributionControl: false  // Remove attribution control completely
-    }).setView([53.2968834, -6.2108245], 16);
+    // Initialize Leaflet map at exact Sandyford Industrial Estate D18 TX38 coordinates
+    if (typeof L !== 'undefined' && document.getElementById('mapid')) {
+        const lat = 53.2754605;
+        const lng = -6.2132627;
+        const map = L.map('mapid', {
+            attributionControl: false
+        }).setView([lat, lng], 16);
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: ''  // Empty attribution text
-    }).addTo(map);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: ''
+        }).addTo(map);
 
-    // Add a marker
-    var marker = L.marker([53.2968834, -6.2108245]).addTo(map);
-    marker.bindPopup("<b>PoshWash ODI</b><br>Sandyford IND Estate, D18TX38").openPopup();
+        const marker = L.marker([lat, lng]).addTo(map);
+        marker.bindPopup('<b>PoshWash ODI</b><br>Sandyford Industrial Estate, Dublin 18, D18 TX38').openPopup();
+    }
 });
