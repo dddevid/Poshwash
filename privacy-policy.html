@@ -36,6 +36,12 @@
             margin: 2rem 0 1rem;
         }
 
+        .privacy-content h3 {
+            color: var(--text-color);
+            margin: 1.4rem 0 0.75rem;
+            font-size: 1.15rem;
+        }
+
         .privacy-content p {
             margin-bottom: 1rem;
             line-height: 1.8;
@@ -123,14 +129,29 @@
         <h2>7. Cookies &amp; Local Storage</h2>
         <p>This website does not use tracking cookies, advertising pixels, or third-party analytics tools. We use browser <code>localStorage</code> solely to remember your selected display language (English or Gaeilge) locally on your device.</p>
 
-        <h2>8. Third-Party Resources</h2>
-        <p>To display typography, icons, and the interactive location map, this website loads static resources from the following third-party services:</p>
+        <h2>8. External Server Requests &amp; Third-Party Resources</h2>
+        <p>When you visit or scroll through this website, your browser automatically sends standard HTTP requests to our hosting provider and to a small number of third-party servers needed to display typography, icons, and the interactive map. Each request transmits technical connection data (such as your IP address, browser user-agent, timestamp, and referring URL) to the respective server.</p>
+
+        <h3>8.1 Website Hosting</h3>
         <ul>
-            <li>Google Fonts (typography)</li>
-            <li>Font Awesome via Cloudflare CDN (icons)</li>
-            <li>Leaflet via unpkg CDN and OpenStreetMap map tiles (interactive location map)</li>
+            <li><strong>GitHub Pages (GitHub, Inc.):</strong> Serves the static HTML, CSS, JavaScript, and image files for <code>poshwashodi.com</code>. GitHub may process server connection logs for security and reliability under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.</li>
         </ul>
-        <p>When your browser fetches these resources, standard technical data (such as your IP address) may be processed by those providers under their respective privacy policies.</p>
+
+        <h3>8.2 Automatic External Requests (Fonts, Icons &amp; Map)</h3>
+        <ul>
+            <li><strong>Google Fonts (<code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>, Google LLC):</strong> Requested on page load to download the <em>Montserrat</em> and <em>Poppins</em> CSS stylesheets and font files used across the site (including this Privacy Policy page). See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
+            <li><strong>Cloudflare cdnjs (<code>cdnjs.cloudflare.com</code>, Cloudflare, Inc.):</strong> Requested on the homepage to load Font Awesome 6.4.0 CSS and icon font files, and requested on demand (when you scroll near or open the Location section) to load the Leaflet 1.9.4 map library (<code>leaflet.min.css</code> and <code>leaflet.min.js</code>). See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's Privacy Policy</a>.</li>
+            <li><strong>unpkg CDN (<code>unpkg.com</code>, fallback only):</strong> Requested only if the primary Cloudflare cdnjs download of Leaflet 1.9.4 fails when loading the interactive map.</li>
+            <li><strong>OpenStreetMap Tile Servers (<code>a.tile.openstreetmap.org</code>, <code>b.tile.openstreetmap.org</code>, <code>c.tile.openstreetmap.org</code>, OpenStreetMap Foundation):</strong> Requested on demand when the interactive Location map loads, to fetch map image tiles for Sandyford Industrial Estate. See the <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap Foundation Privacy Policy</a>.</li>
+        </ul>
+
+        <h3>8.3 External Links (Only Triggered If You Click Them)</h3>
+        <p>No requests are sent to the following external services unless you choose to click their links on the site:</p>
+        <ul>
+            <li>Google Maps and Google Reviews (<code>google.com/maps</code>, <code>maps.app.goo.gl</code>, <code>g.co</code>)</li>
+            <li>Social and messaging platforms: WhatsApp (<code>wa.me</code>), Instagram (<code>instagram.com</code>), Facebook (<code>facebook.com</code>), and TikTok (<code>tiktok.com</code>)</li>
+            <li>Developer credit link (<code>devid.lol</code>) and the Irish Data Protection Commission (<code>dataprotection.ie</code>)</li>
+        </ul>
 
         <h2>9. Data Retention</h2>
         <p>We retain personal data only for as long as necessary to respond to your enquiry or meet legal, accounting, or reporting obligations, and regularly delete information that is no longer needed.</p>
@@ -150,7 +171,7 @@
         <p>To exercise any of these rights, please contact us using the details below.</p>
 
         <h2>12. International Data Transfers</h2>
-        <p>We do not transfer personal data you submit to us outside the European Economic Area (EEA) except where adequately protected under EU law.</p>
+        <p>PoshWash ODI does not transfer personal data you submit directly to us outside the European Economic Area (EEA). However, some third-party hosting and CDN providers listed in Section 8 (such as GitHub, Google, and Cloudflare) operate global infrastructure and may process technical connection data (such as IP addresses) outside the EEA under EU-approved safeguards, including the EU-US Data Privacy Framework or Standard Contractual Clauses.</p>
 
         <h2>13. Changes to This Policy</h2>
         <p>We may update this Privacy Policy from time to time. Any updates will be published on this page with an updated revision date.</p>
