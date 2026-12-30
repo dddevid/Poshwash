@@ -25,8 +25,8 @@ Includes:
 - Professional wheel treatment
 
 Pricing:
-- Cars: €15
-- 4x4s / MPVs: €20
+- Cars: €20
+- 4x4s / MPVs: €25
 
 ### 2. Gold Wash
 An upgrade on the Standard Wash with the addition of interior glass cleaning.
@@ -35,8 +35,8 @@ Includes everything in the Standard Wash, plus:
 - Interior window cleaning (all glass surfaces cleaned inside and out for crystal-clear visibility)
 
 Pricing:
-- Cars: €25
-- 4x4s / MPVs: €30
+- Cars: €30
+- 4x4s / MPVs: €35
 
 ### 3. Standard Mini Valet
 A more comprehensive service that adds interior cleaning to the exterior wash package.
@@ -50,8 +50,8 @@ Includes:
 - Dashboard conditioning treatment
 
 Pricing:
-- Cars: €35
-- 4x4s / MPVs: €40
+- Cars: €40
+- 4x4s / MPVs: €45
 
 ### 4. Gold Mini Valet *(Director's Favourite)*
 The most popular premium package, personally recommended by the director of the business.
@@ -61,8 +61,8 @@ Includes everything in the Standard Mini Valet, plus:
 - Interior polishing
 
 Pricing:
-- Cars: €45
-- 4x4s / MPVs: €55
+- Cars: €50
+- 4x4s / MPVs: €60
 
 ### 5. Gold Valet
 Described on-site as "THE BEST!!!" — a comprehensive hand polish and full clean, inside and out.
@@ -74,8 +74,8 @@ Includes:
 - Full interior polish and detailing
 
 Pricing:
-- Cars: €65
-- 4x4s / MPVs: €75
+- Cars: €70
+- 4x4s / MPVs: €80
 
 ### 6. Full Works Valet
 The most complete service available — the ultimate clean for vehicles requiring the deepest level of care.
@@ -85,19 +85,19 @@ Includes everything in the Gold Valet, plus:
 - Full hand polish inside and out
 
 Pricing:
-- Cars: €110
-- 4x4s / MPVs: €130
+- Cars: €120
+- 4x4s / MPVs: €140
 
 ## Pricing Summary Table
 
 | Service              | Cars  | 4x4s / MPVs |
 |----------------------|-------|-------------|
-| Standard Wash        | €15   | €20         |
-| Gold Wash            | €25   | €30         |
-| Standard Mini Valet  | €35   | €40         |
-| Gold Mini Valet      | €45   | €55         |
-| Gold Valet           | €65   | €75         |
-| Full Works Valet     | €110  | €130        |
+| Standard Wash        | €20   | €25         |
+| Gold Wash            | €30   | €35         |
+| Standard Mini Valet  | €40   | €45         |
+| Gold Mini Valet      | €50   | €60         |
+| Gold Valet           | €70   | €80         |
+| Full Works Valet     | €120  | €140        |
 
 Account customers are welcome. Businesses or individuals requiring regular cleaning services can arrange account terms directly with the business.
 
@@ -182,7 +182,7 @@ Yes. Account customers are explicitly welcome. Contact the business directly to 
 Yes — Monday to Saturday 9am–6pm, and Sunday 10am–5pm.
 
 **What is the Director's Favourite?**
-The Gold Mini Valet (€45 for cars, €55 for 4x4s/MPVs) — it includes the full mini valet package plus bumper shine and interior polishing.
+The Gold Mini Valet (€50 for cars, €60 for 4x4s/MPVs) — it includes the full mini valet package plus bumper shine and interior polishing.
 
 **Do you use machine washing?**
 No. All washing is done by hand, which is gentler on the vehicle's paintwork and produces better results.
@@ -191,7 +191,7 @@ No. All washing is done by hand, which is gentler on the vehicle's paintwork and
 Yes. Multiple customer reviews specifically highlight the trustworthiness of the staff and their comfort leaving vehicles unattended.
 
 **What is included in a Full Works Valet?**
-The Full Works Valet is the most comprehensive service: exterior hand wash and drying, full interior vacuum, upholstery wash, and complete hand polish inside and out. Priced at €110 for cars and €130 for 4x4s/MPVs.
+The Full Works Valet is the most comprehensive service: exterior hand wash and drying, full interior vacuum, upholstery wash, and complete hand polish inside and out. Priced at €120 for cars and €140 for 4x4s/MPVs.
 
 **Do you clean the engine bay or offer paint correction?**
 This is not listed among the standard services. Contact the business directly for any bespoke requests.
